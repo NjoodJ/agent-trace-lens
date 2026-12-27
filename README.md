@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" width="100%"></p>
+
 # agent-trace-lens 🔍
 
 **Find the exact step where a multi-agent run went wrong, and the agent that owns it.**
