@@ -1,0 +1,73 @@
+{
+  "traces": 2000,
+  "faulty_traces": 1405,
+  "clean_traces": 595,
+  "per_issue": {
+    "tool_loop": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 180,
+      "fp": 0,
+      "fn": 0
+    },
+    "handoff_ping_pong": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 172,
+      "fp": 0,
+      "fn": 0
+    },
+    "redundant_call": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 168,
+      "fp": 0,
+      "fn": 0
+    },
+    "ungrounded_argument": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 171,
+      "fp": 0,
+      "fn": 0
+    },
+    "schema_violation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 172,
+      "fp": 0,
+      "fn": 0
+    },
+    "ignored_error": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 179,
+      "fp": 0,
+      "fn": 0
+    },
+    "unsupported_claim": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 354,
+      "fp": 0,
+      "fn": 0
+    },
+    "token_blowup": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 180,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "root_cause_accuracy": 1.0,
+  "clean_false_alarms": 0.0
+}

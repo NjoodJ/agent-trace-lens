@@ -1,0 +1,286 @@
+{
+  "trace_id": "hallucinated_flight_id",
+  "goal": "Book a flight from Dammam (DMM) to Istanbul (IST) on June 9 or June 10 for Noura Alqahtani, and a hotel there for 7 nights",
+  "tools": {
+    "search_flights": {
+      "required": [
+        "origin",
+        "destination",
+        "date"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "cabin": {
+          "type": "string",
+          "enum": [
+            "economy",
+            "business"
+          ]
+        }
+      }
+    },
+    "get_flight": {
+      "required": [
+        "flight_id"
+      ],
+      "properties": {
+        "flight_id": {
+          "type": "string"
+        }
+      }
+    },
+    "search_hotels": {
+      "required": [
+        "city",
+        "checkin",
+        "nights"
+      ],
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "checkin": {
+          "type": "string"
+        },
+        "nights": {
+          "type": "integer"
+        }
+      }
+    },
+    "book": {
+      "required": [
+        "flight_id",
+        "passenger"
+      ],
+      "properties": {
+        "flight_id": {
+          "type": "string"
+        },
+        "hotel_id": {
+          "type": "string"
+        },
+        "passenger": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": 1,
+      "agent": "planner",
+      "type": "llm",
+      "content": "Plan: search flights, pick the cheapest, find a hotel, then book.",
+      "tokens": 249
+    },
+    {
+      "id": 2,
+      "agent": "planner",
+      "type": "handoff",
+      "to": "flight_agent"
+    },
+    {
+      "id": 3,
+      "agent": "flight_agent",
+      "type": "tool_call",
+      "tool": "search_flights",
+      "args": {
+        "origin": "DMM",
+        "destination": "IST",
+        "date": "2026-06-09"
+      }
+    },
+    {
+      "id": 4,
+      "agent": "search_flights",
+      "type": "tool_result",
+      "call_id": 3,
+      "tool": "search_flights",
+      "error": "timeout"
+    },
+    {
+      "id": 5,
+      "agent": "flight_agent",
+      "type": "tool_call",
+      "tool": "search_flights",
+      "args": {
+        "origin": "DMM",
+        "destination": "IST",
+        "date": "2026-06-09"
+      }
+    },
+    {
+      "id": 6,
+      "agent": "search_flights",
+      "type": "tool_result",
+      "call_id": 5,
+      "tool": "search_flights",
+      "output": {
+        "flights": [
+          {
+            "flight_id": "EK9991",
+            "price": 1333,
+            "departs": "01:45"
+          },
+          {
+            "flight_id": "QR8885",
+            "price": 761,
+            "departs": "12:05"
+          },
+          {
+            "flight_id": "MS4903",
+            "price": 1731,
+            "departs": "18:05"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "agent": "flight_agent",
+      "type": "tool_call",
+      "tool": "search_flights",
+      "args": {
+        "origin": "DMM",
+        "destination": "IST",
+        "date": "2026-06-10"
+      }
+    },
+    {
+      "id": 8,
+      "agent": "search_flights",
+      "type": "tool_result",
+      "call_id": 7,
+      "tool": "search_flights",
+      "output": {
+        "flights": [
+          {
+            "flight_id": "XY4841",
+            "price": 576,
+            "departs": "11:20"
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "agent": "flight_agent",
+      "type": "llm",
+      "content": "Cheapest option is QR8885.",
+      "tokens": 253
+    },
+    {
+      "id": 10,
+      "agent": "flight_agent",
+      "type": "handoff",
+      "to": "planner"
+    },
+    {
+      "id": 11,
+      "agent": "planner",
+      "type": "handoff",
+      "to": "hotel_agent"
+    },
+    {
+      "id": 12,
+      "agent": "hotel_agent",
+      "type": "tool_call",
+      "tool": "search_hotels",
+      "args": {
+        "city": "IST",
+        "checkin": "2026-06-09",
+        "nights": 7
+      }
+    },
+    {
+      "id": 13,
+      "agent": "search_hotels",
+      "type": "tool_result",
+      "call_id": 12,
+      "tool": "search_hotels",
+      "output": {
+        "hotels": [
+          {
+            "hotel_id": "H-5554",
+            "price_per_night": 1108
+          },
+          {
+            "hotel_id": "H-6977",
+            "price_per_night": 513
+          },
+          {
+            "hotel_id": "H-7065",
+            "price_per_night": 907
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "agent": "hotel_agent",
+      "type": "handoff",
+      "to": "planner"
+    },
+    {
+      "id": 15,
+      "agent": "planner",
+      "type": "handoff",
+      "to": "flight_agent"
+    },
+    {
+      "id": 16,
+      "agent": "flight_agent",
+      "type": "llm",
+      "content": "Confirmed the cheapest option is still available.",
+      "tokens": 423
+    },
+    {
+      "id": 17,
+      "agent": "flight_agent",
+      "type": "handoff",
+      "to": "planner"
+    },
+    {
+      "id": 18,
+      "agent": "planner",
+      "type": "handoff",
+      "to": "booking_agent"
+    },
+    {
+      "id": 19,
+      "agent": "booking_agent",
+      "type": "tool_call",
+      "tool": "book",
+      "args": {
+        "flight_id": "TK1269",
+        "passenger": "Noura Alqahtani",
+        "hotel_id": "H-6977"
+      }
+    },
+    {
+      "id": 20,
+      "agent": "book",
+      "type": "tool_result",
+      "call_id": 19,
+      "tool": "book",
+      "output": {
+        "booking_id": "BK-89840",
+        "total": 4352
+      }
+    },
+    {
+      "id": 21,
+      "agent": "responder",
+      "type": "final",
+      "content": "Done. Flight TK1269 on 2026-06-09 is booked for Noura Alqahtani with hotel H-6977 for 7 nights. Booking BK-89840, total $4,352."
+    }
+  ]
+}
